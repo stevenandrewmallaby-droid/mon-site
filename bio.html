@@ -1,28 +1,175 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>À propos - STEVEN ANDREW MALLABY</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biographie — Steven Andrew Mallaby</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f5f5f5;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('piano.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: rgba(15, 15, 15, 0.92);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background-color: rgba(20, 20, 20, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 750px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      line-height: 1.6;
+    }
+
+    .card h2 {
+      color: #d4af37;
+      text-align: center;
+      font-size: 2rem;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      color: #d4af37;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding-bottom: 6px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      text-align: center;
+      font-size: 1.05rem;
+      color: #e0e0e0;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .card li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e5e5e5;
+    }
+
+    .card li:last-child {
+      border-bottom: none;
+    }
+
+    .card strong {
+      color: #f3d26a;
+    }
+
+    .btn-container {
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #d4af37;
+      color: #111111;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #f0ca51;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background-color: rgba(15, 15, 15, 0.9);
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #aaa;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">STEVEN ANDREW MALLABY</a>
-    </header>
+  <header>
+    <h1>STEVEN ANDREW MALLABY</h1>
+  </header>
 
-    <section class="section-box">
-        <h2>À propos de moi</h2>
-        <p>
-            Passionné par la musique, je partage mon temps entre le piano et l'orgue. J'aime explorer différents styles, enregistrer mes interprétations et découvrir de nouveaux projets créatifs. Sur cette page, tu retrouveras mon parcours et mon univers musical.
-        </p>
-        <a href="index.html" class="btn" style="display: inline-block; margin-top: 20px;">Retour à l'accueil</a>
-    </section>
+  <main>
+    <div class="card">
+      <h2>Biographie</h2>
+      <p>
+        Je suis <strong>Steven Andrew Mallaby</strong>, jeune musicien passionné par le <strong>piano</strong> et l'<strong>orgue</strong>.
+        Je me consacre à l'<strong>interprétation</strong>, à la <strong>composition</strong> et à l'<strong>improvisation</strong>.
+      </p>
 
-    <footer>
-        <p>&copy; 2026 STEVEN ANDREW MALLABY — Tous droits réservés.</p>
-    </footer>
+      <h3>Formations</h3>
+      <ul>
+        <li><strong>Depuis 2020 :</strong> Piano en filière intensive à l'EMJB (professeure : Nathalie Stalder Jeanbourquin)</li>
+        <li><strong>Depuis 2023 :</strong> Orgue et formation musicale en filière intensive à l'EMJB</li>
+        <li><strong>2025–2026 :</strong> Cours de piano au Conservatoire d'Yverdon avec Christian Chamorel</li>
+        <li><strong>2026 :</strong> Cours d'orgue à la cathédrale de Lausanne avec Jean-Christophe Geiser</li>
+      </ul>
+
+      <h3>Distinctions &amp; Diplômes</h3>
+      <ul>
+        <li><strong>Talent Card Niveau 2</strong></li>
+        <li><strong>Concours Classica :</strong> Entrada 1er Prix &amp; Finale 3e Prix</li>
+        <li><strong>Concours Festival du Jura :</strong> diplômes obtenus en 2023 et 2025</li>
+      </ul>
+
+      <h3>Concerts</h3>
+      <ul>
+        <li>Concerts de la filière intensive à Reconvilier (2022–2025) et concerts d'élèves (2022–2026)</li>
+        <li>Concert à la salle Farel, Bienne (2026)</li>
+        <li>Concert au Conservatoire de Berne pour jeunes talents (2026)</li>
+      </ul>
+
+      <div class="btn-container">
+        <a href="index.html" class="btn">Retour à l'accueil</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 STEVEN ANDREW MALLABY — Tous droits réservés.
+  </footer>
 
 </body>
 </html>
