@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERR_440 // PIÈCE_N°0</title>
+  <style>
+    body {
+      background-color: #050505;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .terminal {
+      max-width: 600px;
+      width: 100%;
+      border: 1px solid #d4af37;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+    h1 {
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #cfcfcf;
+      line-height: 1.6;
+    }
+    input {
+      background: #000;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      font-size: 1.1rem;
+      padding: 10px;
+      width: 200px;
+      text-align: center;
+      margin: 15px 0;
+      outline: none;
+    }
+    button {
+      background: #d4af37;
+      color: #050505;
+      border: none;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      padding: 10px 20px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+    button:hover {
+      background: #f0cf65;
+    }
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    #recompense {
+      display: none;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px dashed #d4af37;
+    }
+    a {
+      color: #d4af37;
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <h1>[CONNEXION ÉTABLIE]</h1>
+    <p>Archive corrompue détectée : <strong>PIÈCE_N°0</strong></p>
+    <p>Source : KERNEL_440</p>
+
+    <div id="verrou">
+      <p>Entrez la fréquence (en Hz) pour déverrouiller :</p>
+      <input type="text" id="code" placeholder="___" autocomplete="off">
+      <br>
+      <button onclick="verifier()">DÉVERROUILLER</button>
+      <div id="message"></div>
+    </div>
+
+    <div id="recompense">
+      <h2>ACCÈS AUTORISÉ</h2>
+      <p>Progression sauvegardée dans votre navigateur.</p>
+      <p>Premier fragment récupéré : <em>« Le silence précède toujours la première note. »</em></p>
+      <p><strong>Prochaine piste :</strong> vérifiez le signal original ou revenez plus tard pour la suite...</p>
+      <a href="https://www.youtube.com/watch?v=t_7Eaxh6xvg" target="_blank">Revoir le signal (YouTube)</a>
+    </div>
+
+    <br>
+    <a href="index.html">← Retour au site</a>
+  </div>
+
+  <script>
+    if (localStorage.getItem('arg_piece0') === 'unlocked') {
+      afficherSuite();
+    }
+
+    function verifier() {
+      const val = document.getElementById('code').value.trim();
+      const msg = document.getElementById('message');
+      if (val === '440') {
+        localStorage.setItem('arg_piece0', 'unlocked');
+        afficherSuite();
+      } else {
+        msg.style.color = '#ff4d4d';
+        msg.textContent = '[ERREUR] Fréquence incorrecte.';
+      }
+    }
+
+    function afficherSuite() {
+      document.getElementById('verrou').style.display = 'none';
+      document.getElementById('recompense').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
