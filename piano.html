@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-Piano — Steven Andrew Mallaby</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f5f5f5;
+      background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)), url('piano.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Menu de navigation fixe en haut */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(12, 12, 12, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 15px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: #111;
+      background-color: #d4af37;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+
+    /* Animation d'apparition fluide */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .card {
+      background-color: rgba(20, 20, 20, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 35px 25px;
+      max-width: 820px;
+      width: 100%;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
+      text-align: center;
+    }
+
+    .card h2 {
+      color: #d4af37;
+      font-size: 2rem;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #d8d8d8;
+      margin-bottom: 25px;
+    }
+
+    /* Styles du Mini-Piano */
+    .piano-wrapper {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      padding: 15px 5px;
+    }
+
+    .piano {
+      position: relative;
+      display: flex;
+      height: 220px;
+      user-select: none;
+      background: #0a0a0a;
+      padding: 12px 12px 16px 12px;
+      border-radius: 10px;
+      border: 2px solid #d4af37;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+    }
+
+    .key {
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 12px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      transition: transform 0.08s ease, background 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .key.white {
+      width: 56px;
+      height: 100%;
+      background: linear-gradient(to bottom, #ffffff 0%, #eaeaea 100%);
+      color: #333;
+      border: 1px solid #999;
+      border-radius: 0 0 6px 6px;
+      z-index: 1;
+    }
+
+    .key.white:hover {
+      background: linear-gradient(to bottom, #fffdf0 0%, #f5e6a8 100%);
+    }
+
+    .key.white.active {
+      background: linear-gradient(to bottom, #f3d26a 0%, #d4af37 100%);
+      color: #111;
+      transform: translateY(3px);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+    }
+
+    .key.black {
+      position: absolute;
+      width: 34px;
+      height: 60%;
+      background: linear-gradient(to bottom, #2a2a2a 0%, #050505 100%);
+      color: #d4af37;
+      border: 1px solid #000;
+      border-radius: 0 0 5px 5px;
+      z-index: 2;
+      font-size: 0.7rem;
+      padding-bottom: 8px;
+    }
+
+    .key.black:hover {
+      background: linear-gradient(to bottom, #444 0%, #111 100%);
+    }
+
+    .key.black.active {
+      background: linear-gradient(to bottom, #d4af37 0%, #8a6d1c 100%);
+      color: #111;
+      transform: translateY(2px);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.9);
+    }
+
+    .hint {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #b8b8b8;
+    }
+
+    footer {
+      background-color: rgba(12, 12, 12, 0.92);
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #aaa;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>STEVEN ANDREW MALLABY</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="bio.html">Bio</a>
+      <a href="piano.html" class="active">Piano</a>
+      <a href="avis.html">Avis</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Mini-Piano Interactif</h2>
+      <p>Clique sur les touches ou utilise ton clavier (<strong>Q, S, D, F, G, H, J, K</strong> pour les blanches).</p>
+
+      <div class="piano-wrapper">
+        <div class="piano" id="piano">
+          <!-- Touches blanches -->
+          <div class="key white" data-note="261.63" data-key="q">Do</div>
+          <div class="key white" data-note="293.66" data-key="s">Ré</div>
+          <div class="key white" data-note="329.63" data-key="d">Mi</div>
+          <div class="key white" data-note="349.23" data-key="f">Fa</div>
+          <div class="key white" data-note="392.00" data-key="g">Sol</div>
+          <div class="key white" data-note="440.00" data-key="h">La</div>
+          <div class="key white" data-note="493.88" data-key="j">Si</div>
+          <div class="key white" data-note="523.25" data-key="k">Do</div>
+
+          <!-- Touches noires -->
+          <div class="key black" style="left: 51px;" data-note="277.18" data-key="z">Do#</div>
+          <div class="key black" style="left: 109px;" data-note="311.13" data-key="e">Ré#</div>
+          <div class="key black" style="left: 225px;" data-note="369.99" data-key="t">Fa#</div>
+          <div class="key black" style="left: 283px;" data-note="415.30" data-key="y">Sol#</div>
+          <div class="key black" style="left: 341px;" data-note="466.16" data-key="u">La#</div>
+        </div>
+      </div>
+
+      <p class="hint">Astuce : monte un peu le son de ton ordinateur pour bien entendre les notes !</p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 STEVEN ANDREW MALLABY — Tous droits réservés.
+  </footer>
+
+  <script>
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
+
+    function playNote(freq, element) {
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      // Son chaud façon piano électrique
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.35, audioCtx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.25);
+
+      if (element) {
+        element.classList.add('active');
+        setTimeout(() => element.classList.remove('active'), 180);
+      }
+    }
+
+    const keys = document.querySelectorAll('.key');
+    keys.forEach(key => {
+      key.addEventListener('mousedown', () => {
+        playNote(parseFloat(key.dataset.note), key);
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      const keyEl = document.querySelector(`.key[data-key="${k}"]`);
+      if (keyEl && !e.repeat) {
+        playNote(parseFloat(keyEl.dataset.note), keyEl);
+      }
+    });
+  </script>
+
+</body>
+</html>
