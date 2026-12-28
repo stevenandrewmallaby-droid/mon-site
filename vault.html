@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAULT // KERNEL_440</title>
+  <style>
+    body {
+      background-color: #050505;
+      color: #c9d1d9;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+      border-bottom: 1px solid #333;
+      padding-bottom: 8px;
+      color: #ffffff;
+    }
+    .box {
+      background: #111;
+      border: 1px solid #333;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    input[type="text"] {
+      background: #0a0a0a;
+      border: 1px solid #555;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 12px;
+      width: 240px;
+    }
+    button {
+      background: #c9d1d9;
+      color: #050505;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    .hex {
+      color: #a3e635;
+      background: #161616;
+      padding: 10px;
+      border: 1px dashed #444;
+      margin: 14px 0;
+      letter-spacing: 1px;
+    }
+    #error {
+      color: #ff4d4d;
+      margin-top: 12px;
+      display: none;
+    }
+    #unlocked {
+      display: none;
+      margin-top: 30px;
+      border-top: 1px solid #333;
+      padding-top: 20px;
+    }
+    a {
+      color: #a3e635;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>VAULT_04 // VÉRIFICATION REQUISE</h1>
+  <p>Assemble les trois fragments (A + B + C) pour ouvrir le coffre.</p>
+
+  <div>
+    <input type="text" id="pw" placeholder="CLÉ COMPLÈTE...">
+    <button onclick="check()">DÉVERROUILLER</button>
+  </div>
+
+  <p id="error">CLÉ INVALIDE.</p>
+
+  <div id="unlocked">
+    <p><strong>&gt; COFFRE OUVERT — JOURNAL DE KERNEL_440</strong></p>
+
+    <div class="box">
+      <p><strong>[ENREGISTREMENT 04 // MONDE COMPROMIS]</strong></p>
+      <p>Ce n'était pas un bug. Il n'y avait personne sur le serveur quand les blocs ont commencé à disparaître.</p>
+      <p>La dernière trace connue a été laissée sous terre, avant la coupure totale :</p>
+      <p><code>SEED : [À AJOUTER SI TU VEUX]</code><br>
+         <code>X : 124 / Y : -12 / Z : -88</code></p>
+      <p>Creuse jusqu'au coffre. Prends le livre.</p>
+    </div>
+
+    <p>Si tu n'as pas encore accès au monde, décode ceci (Hexadécimal) pour trouver la prochaine page :</p>
+    <div class="hex">61 72 63 68 69 76 65 5F 30 34 2E 68 74 6D 6C</div>
+    <p>*(Ajoute le résultat à la fin de l'adresse du site.)*</p>
+    <p><a href="signal.html">&lt; Retour au signal</a></p>
+  </div>
+
+  <script>
+    function check() {
+      const val = document.getElementById('pw').value.trim().toUpperCase();
+      if (val === 'OBSIDIAN_440') {
+        document.getElementById('unlocked').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
