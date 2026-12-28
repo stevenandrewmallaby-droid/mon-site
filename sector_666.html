@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SECTOR_666 // KERNEL_440</title>
+  <style>
+    body {
+      background-color: #050000;
+      color: #d4d4d4;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+      border-bottom: 1px solid #441111;
+      padding-bottom: 8px;
+      color: #ff4d4d;
+    }
+    .cipher {
+      background: #140505;
+      border: 1px dashed #662222;
+      padding: 14px;
+      color: #ff8080;
+      margin: 18px 0;
+      letter-spacing: 2px;
+      word-break: break-word;
+    }
+    .box {
+      background: #0d0d0d;
+      border: 1px solid #333;
+      padding: 14px 16px;
+      margin: 20px 0;
+    }
+    input[type="text"] {
+      background: #0a0000;
+      border: 1px solid #662222;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 12px;
+      width: 240px;
+    }
+    button {
+      background: #ff4d4d;
+      color: #050000;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    #error {
+      color: #ff4d4d;
+      margin-top: 12px;
+      display: none;
+    }
+    #unlocked {
+      display: none;
+      margin-top: 30px;
+      border-top: 1px solid #441111;
+      padding-top: 20px;
+    }
+    a {
+      color: #a3e635;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>SECTOR_666 // ANOMALIE DÉTECTÉE</h1>
+  <p>Le signal devient instable. Le serveur répète la même séquence en boucle.</p>
+
+  <div class="cipher">
+    .--. --- .-. - .- .-..
+  </div>
+
+  <div class="box">
+    <p><strong>FORMAT DE LA CLÉ :</strong> <code>[MOT_DÉCODÉ]_[NUMÉRO_DU_SECTEUR]</code></p>
+    <p>*(Majuscules recommandées.)*</p>
+  </div>
+
+  <div>
+    <input type="text" id="pw" placeholder="CLÉ DU SECTEUR...">
+    <button onclick="check()">EXÉCUTER</button>
+  </div>
+
+  <p id="error">SÉQUENCE INCORRECTE.</p>
+
+  <div id="unlocked">
+    <p><strong>&gt; CONNEXION ÉTABLIE — NOYAU TROUVÉ</strong></p>
+    <p>Le serveur a enregistré une dernière tentative de connexion avant la coupure.</p>
+    <p>Prochaine adresse détectée : <a href="core_access.html">core_access.html</a></p>
+    <!-- NOTE POUR LES CURIEUX : dans core_access.html, le chiffre 440 sera la clé. -->
+  </div>
+
+  <script>
+    function check() {
+      const val = document.getElementById('pw').value.trim().toUpperCase();
+      if (val === 'PORTAL_666') {
+        document.getElementById('unlocked').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
