@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOTE_01.txt</title>
+  <style>
+    body {
+      background-color: #f2f1ed;
+      color: #1c1c1c;
+      font-family: 'Courier New', monospace;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .sheet {
+      position: relative;
+      max-width: 680px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #cfcdc6;
+      padding: 40px 35px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      line-height: 1.75;
+    }
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #1c1c1c;
+      border: 1px solid #cfcdc6;
+      padding: 3px 7px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: #1c1c1c;
+      color: #ffffff;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: #6b6a66;
+      border-bottom: 1px solid #e0ded8;
+      padding-bottom: 12px;
+      margin-bottom: 25px;
+    }
+    p {
+      margin: 0 0 18px 0;
+      font-size: 0.98rem;
+    }
+    .signal-link {
+      display: inline-block;
+      margin: 10px 0 25px 0;
+      color: #1c1c1c;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+    .back {
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid #e0ded8;
+      font-size: 0.85rem;
+    }
+    .back a {
+      color: #6b6a66;
+      text-decoration: none;
+    }
+    .back a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="lang-switch">
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+    </div>
+
+    <div class="meta" id="t-meta">FICHIER : NOTE_01.txt // STATUT : NON INDEXÉ</div>
+
+    <div id="t-body"></div>
+
+    <a class="signal-link" id="t-link" href="https://www.youtube.com/watch?v=t_7Eaxh6xvg" target="_blank">→ Archive vidéo</a>
+
+    <div class="back">
+      <a href="index.html" id="t-home">index.html</a>
+    </div>
+  </div>
+
+  <script>
+    const tr = {
+      fr: {
+        meta: "FICHIER : NOTE_01.txt // STATUT : NON INDEXÉ",
+        body: `
+          <p>Si vous lisez ceci, c'est que vous êtes sorti des 4 premières pages.</p>
+          <p>Je ne suis pas KERNEL_440. J'ai laissé le terminal tourner pour voir qui irait jusqu'au bout.</p>
+          <p>La suite ne se trouve plus sur cet écran. Ne cherchez pas forcément dans l'image.</p>
+        `,
+        link: "→ Archive externe (YouTube)",
+        home: "Retour"
+      },
+      en: {
+        meta: "FILE: NOTE_01.txt // STATUS: UNINDEXED",
+        body: `
+          <p>If you are reading this, you made it past the first 4 pages.</p>
+          <p>I am not KERNEL_440. I left the terminal running to see who would reach the end.</p>
+          <p>What comes next is no longer on this screen. Do not only look inside the image.</p>
+        `,
+        link: "→ External archive (YouTube)",
+        home: "Back"
+      },
+      de: {
+        meta: "DATEI: NOTE_01.txt // STATUS: NICHT INDIZIERT",
+        body: `
+          <p>Wenn du das liest, hast du die ersten 4 Seiten hinter dir gelassen.</p>
+          <p>Ich bin nicht KERNEL_440. Ich habe das Terminal laufen lassen, um zu sehen, wer bis zum Ende kommt.</p>
+          <p>Was als Nächstes kommt, befindet sich nicht mehr auf diesem Bildschirm. Schau nicht nur in das Bild.</p>
+        `,
+        link: "→ Externes Archiv (YouTube)",
+        home: "Zurück"
+      }
+    };
+
+    let currentLang = localStorage.getItem('site_lang') || 'fr';
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('site_lang', lang);
+      document.documentElement.lang = lang;
+      const t = tr[lang];
+      document.getElementById('t-meta').textContent = t.meta;
+      document.getElementById('t-body').innerHTML = t.body;
+      document.getElementById('t-link').textContent = t.link;
+      document.getElementById('t-home').textContent = t.home;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+    }
+
+    setLang(currentLang);
+  </script>
+</body>
+</html>
