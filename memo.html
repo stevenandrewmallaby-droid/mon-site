@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEMO_02.txt</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .lang-bar {
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .lang-bar button {
+      background: none;
+      border: 1px solid #111111;
+      color: #111111;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 3px 8px;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+    .lang-bar button.active {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+    }
+
+    p {
+      margin-bottom: 18px;
+    }
+
+    .hidden-note {
+      color: #ffffff;
+      user-select: all;
+      font-size: 13px;
+    }
+
+    .meta {
+      margin-top: 40px;
+      font-size: 13px;
+      color: #555555;
+      border-top: 1px dashed #999999;
+      padding-top: 12px;
+    }
+
+    .lang-content {
+      display: none;
+    }
+
+    .lang-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lang-bar">
+    <button onclick="setLang('fr')" id="btn-fr" class="active">FR</button>
+    <button onclick="setLang('en')" id="btn-en">EN</button>
+    <button onclick="setLang('de')" id="btn-de">DE</button>
+  </div>
+
+  <!-- FRANÇAIS -->
+  <div id="lang-fr" class="lang-content active">
+    <h1>MEMO_02.txt</h1>
+    <p>Tu as activé les sous-titres. Bien.</p>
+    <p>La plupart des gens regardent l'écran et passent à côté de ce qui est écrit.</p>
+    <p>Rien ici n'est là par hasard. Si tu as trouvé cette page, tu sais déjà où chercher pour la suite.</p>
+    <p class="hidden-note">[INDICE : texte blanc sur fond blanc — tu peux mettre ici un mot de passe, une coordonnée ou le nom de la prochaine page]</p>
+    <div class="meta">
+      KERNEL_440 // MEMO_02<br>
+      STATUT : EN COURS
+    </div>
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="lang-en" class="lang-content">
+    <h1>MEMO_02.txt</h1>
+    <p>You turned on the captions. Good.</p>
+    <p>Most people just watch the screen and miss what's written.</p>
+    <p>Nothing here is accidental. If you found this page, you already know where to look next.</p>
+    <p class="hidden-note">[CLUE: white text on white background — put a password, coordinate, or next page name here]</p>
+    <div class="meta">
+      KERNEL_440 // MEMO_02<br>
+      STATUS: IN PROGRESS
+    </div>
+  </div>
+
+  <!-- DEUTSCH -->
+  <div id="lang-de" class="lang-content">
+    <h1>MEMO_02.txt</h1>
+    <p>Du hast die Untertitel eingeschaltet. Gut.</p>
+    <p>Die meisten schauen nur auf den Bildschirm und übersehen, was geschrieben steht.</p>
+    <p>Nichts hier ist Zufall. Wenn du diese Seite gefunden hast, weißt du bereits, wo du als Nächstes suchen musst.</p>
+    <p class="hidden-note">[HINWEIS: weißer Text auf weißem Grund — hier kann ein Passwort, eine Koordinate oder der Name der nächsten Seite stehen]</p>
+    <div class="meta">
+      KERNEL_440 // MEMO_02<br>
+      STATUS: IN BEARBEITUNG
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('.lang-content').forEach(el => {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.lang-bar button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.getElementById('lang-' + lang).classList.add('active');
+      document.getElementById('btn-' + lang).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
