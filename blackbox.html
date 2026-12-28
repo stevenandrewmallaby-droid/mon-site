@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLACKBOX // KERNEL_440</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #a3a3a3;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+      border-bottom: 1px solid #333;
+      padding-bottom: 8px;
+      color: #ffffff;
+    }
+    .box {
+      background: #0d0d0d;
+      border: 1px solid #2a2a2a;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    input[type="text"] {
+      background: #050505;
+      border: 1px solid #444;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 12px;
+      width: 280px;
+    }
+    button {
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    #error {
+      color: #ff4d4d;
+      margin-top: 12px;
+      display: none;
+    }
+    #unlocked {
+      display: none;
+      margin-top: 30px;
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      color: #e5e5e5;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>BLACKBOX // DERNIÈRE BOÎTE NOIRE</h1>
+  <p>Tu es arrivé jusqu'au bout du premier arc. Pour lire l'enregistrement final, prouve que tu as tout suivi depuis le début.</p>
+
+  <div class="box">
+    <p><strong>FORMAT :</strong><br>
+    <code>[MOT_DE_ARCHIVE_04]-[MOT_DE_SECTOR_666]-[MOT_DE_CORE_ACCESS]</code></p>
+  </div>
+
+  <div>
+    <input type="text" id="pw" placeholder="EX: MOT-MOT-MOT">
+    <button onclick="check()">DÉCRYPTER</button>
+  </div>
+
+  <p id="error">SÉQUENCE INVALIDE.</p>
+
+  <div id="unlocked">
+    <p><strong>&gt; BOÎTE NOIRE OUVERTE</strong></p>
+    <p>Toutes les clés correspondent. Tu as officiellement traversé l'Arc 1 de <strong>KERNEL_440 666</strong>.</p>
+    <p><em>À suivre dans l'Arc 2...</em></p>
+  </div>
+
+  <script>
+    function check() {
+      const val = document.getElementById('pw').value.trim().toUpperCase();
+      if (val === 'NETHER-PORTAL-BLOCK') {
+        document.getElementById('unlocked').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
