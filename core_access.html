@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORE_ACCESS // KERNEL_440</title>
+  <style>
+    body {
+      background-color: #020604;
+      color: #b7d5c4;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+      border-bottom: 1px solid #1e4d35;
+      padding-bottom: 8px;
+      color: #34d399;
+    }
+    .terminal {
+      background: #07120c;
+      border: 1px solid #1e4d35;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    .cipher {
+      color: #34d399;
+      background: #0b1c13;
+      border: 1px dashed #2d6a4f;
+      padding: 12px;
+      margin: 14px 0;
+      letter-spacing: 1px;
+    }
+    input[type="text"] {
+      background: #040d08;
+      border: 1px solid #2d6a4f;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 12px;
+      width: 240px;
+    }
+    button {
+      background: #34d399;
+      color: #020604;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    #error {
+      color: #ff4d4d;
+      margin-top: 12px;
+      display: none;
+    }
+    #unlocked {
+      display: none;
+      margin-top: 30px;
+      border-top: 1px solid #1e4d35;
+      padding-top: 20px;
+    }
+    a {
+      color: #34d399;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CORE_ACCESS // NOYAU SYSTÈME</h1>
+  <p>Tu as atteint le cœur du serveur. Trois vérifications sont demandées en une seule clé.</p>
+
+  <div class="terminal">
+    <p><strong>[1] MOT INVERSÉ :</strong></p>
+    <div class="cipher">KCOLB</div>
+
+    <p><strong>[2] FRÉQUENCE (voir commentaire de la page précédente) :</strong></p>
+    <div class="cipher">???</div>
+
+    <p><strong>[3] FORMAT DE LA CLÉ :</strong></p>
+    <p><code>[MOT_1]_[CHIFFRE_2]</code></p>
+  </div>
+
+  <div>
+    <input type="text" id="pw" placeholder="CLÉ DU NOYAU...">
+    <button onclick="check()">AUTORISER</button>
+  </div>
+
+  <p id="error">AUTHENTIFICATION ÉCHOUÉE.</p>
+
+  <div id="unlocked">
+    <p><strong>&gt; ACCÈS AU NOYAU VALIDÉ</strong></p>
+    <p>Le journal principal a été déplacé vers une archive externe avant le crash final.</p>
+    <p>Prochaine adresse détectée : <a href="blackbox.html">blackbox.html</a></p>
+    <p>*(Souviens-toi de toutes les clés précédentes : elles te serviront bientôt.)*</p>
+  </div>
+
+  <script>
+    function check() {
+      const val = document.getElementById('pw').value.trim().toUpperCase();
+      if (val === 'BLOCK_440') {
+        document.getElementById('unlocked').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
