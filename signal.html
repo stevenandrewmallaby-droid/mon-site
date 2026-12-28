@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGNAL_03</title>
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #d4d4d4;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+      border-bottom: 1px solid #444;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+
+    .cipher {
+      background: #1a1a1a;
+      border: 1px dashed #555;
+      padding: 12px;
+      margin: 20px 0;
+      letter-spacing: 1px;
+      color: #a3e635;
+      word-break: break-all;
+    }
+
+    input[type="text"] {
+      background: #111;
+      border: 1px solid #666;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 12px;
+      width: 240px;
+    }
+
+    button {
+      background: #d4d4d4;
+      color: #0d0d0d;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    #error {
+      color: #ff4d4d;
+      margin-top: 12px;
+      display: none;
+    }
+
+    #unlocked {
+      display: none;
+      margin-top: 30px;
+      border-top: 1px solid #444;
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>SIGNAL_03 // ACCÈS RESTREINT</h1>
+  <p>Tu as trouvé le lien caché. Mais à partir d'ici, il faudra décoder.</p>
+
+  <div class="cipher">
+    S0VSTkVMXzQ0MA==
+  </div>
+
+  <div>
+    <input type="text" id="pw" placeholder="MOT DE PASSE...">
+    <button onclick="check()">ENTRER</button>
+  </div>
+
+  <p id="error">ACCÈS REFUSÉ.</p>
+
+  <div id="unlocked">
+    <p>Accès autorisé.</p>
+    <p>Le vrai dossier commence ici.</p>
+    <p>&gt; Prochaine étape à ajouter ici (coordonnées Minecraft, nouvelle vidéo ou énigme suivante).</p>
+  </div>
+
+  <script>
+    function check() {
+      const val = document.getElementById('pw').value.trim().toUpperCase();
+      if (val === 'KERNEL_440') {
+        document.getElementById('unlocked').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
