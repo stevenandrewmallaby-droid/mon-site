@@ -17,11 +17,33 @@
       padding: 20px;
     }
     .terminal {
+      position: relative;
       max-width: 650px;
       width: 100%;
       border: 1px solid #d4af37;
       padding: 25px;
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      padding: 3px 7px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: #d4af37;
+      color: #050505;
+      font-weight: bold;
     }
     h1 {
       font-size: 1.3rem;
@@ -29,6 +51,7 @@
       margin-top: 0;
       border-bottom: 1px dashed #d4af37;
       padding-bottom: 10px;
+      padding-right: 110px;
     }
     #console-output {
       min-height: 180px;
@@ -71,15 +94,27 @@
       color: #d4af37;
       text-decoration: underline;
     }
+    .next-btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #050505;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
   <div class="terminal">
-    <h1>[TERMINAL // PIÈCE_N°1]</h1>
-    <div id="console-output">
-      <div>Connexion au sous-système <strong>KERNEL_440</strong>...</div>
-      <div>Tapez <span class="ok">help</span> et appuyez sur Entrée pour voir les commandes.</div>
+    <div class="lang-switch">
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
     </div>
+
+    <h1 id="t-title">[TERMINAL // PIÈCE_N°1]</h1>
+    <div id="console-output"></div>
 
     <div class="cmd-line" id="input-area">
       <span class="prompt">&gt;</span>
@@ -87,20 +122,108 @@
     </div>
 
     <div class="links">
-      <a href="piece0.html">← Retour à la Pièce 0</a>
-      <a href="index.html">Accueil</a>
+      <a href="piece0.html" id="t-back">← Retour à la Pièce 0</a>
+      <a href="index.html" id="t-home">Accueil</a>
     </div>
   </div>
 
   <script>
+    const tr = {
+      fr: {
+        title: "[TERMINAL // PIÈCE_N°1]",
+        placeholder: "Entrez une commande...",
+        intro1: `Connexion au sous-système <strong>KERNEL_440</strong>...`,
+        intro2: `Tapez <span class="ok">help</span> et appuyez sur Entrée pour voir les commandes.`,
+        saved: `<br><span class="ok">[SAUVEGARDE DÉTECTÉE] PIÈCE_N°1 déjà déverrouillée.</span>`,
+        frag: `Fragment n° 1 : <em>« Celui qui écoute voit ce que les autres ignorent. »</em>`,
+        nextBtn: `→ Accéder à la PIÈCE_N°2`,
+        help: `Commandes disponibles : <span class="ok">scan</span>, <span class="ok">decode</span>, <span class="ok">clear</span>`,
+        scan1: `Analyse en cours... Un mot inversé a été intercepté dans la mémoire :`,
+        scan2: `Tapez <span class="ok">decode</span> suivi du mot à l'endroit (ex: decode mot).`,
+        unlocked: `<br><span class="ok">[ACCÈS AUTORISÉ // PIÈCE_N°1 DÉVERROUILLÉE]</span>`,
+        unlockedSub: `Progression sauvegardée dans votre navigateur.`,
+        errDecode: `<span class="err">[ERREUR] Mot incorrect. Indice : lisez NOISIV de droite à gauche.</span>`,
+        errUnknown: `<span class="err">Commande inconnue. Tapez help.</span>`,
+        back: "← Retour à la Pièce 0",
+        home: "Accueil"
+      },
+      en: {
+        title: "[TERMINAL // PIECE_NO.1]",
+        placeholder: "Enter a command...",
+        intro1: `Connecting to subsystem <strong>KERNEL_440</strong>...`,
+        intro2: `Type <span class="ok">help</span> and press Enter to see available commands.`,
+        saved: `<br><span class="ok">[SAVE DETECTED] PIECE_NO.1 already unlocked.</span>`,
+        frag: `Fragment #1: <em>"Those who listen see what others ignore."</em>`,
+        nextBtn: `→ Go to PIECE_NO.2`,
+        help: `Available commands: <span class="ok">scan</span>, <span class="ok">decode</span>, <span class="ok">clear</span>`,
+        scan1: `Scanning... A reversed word was intercepted in memory:`,
+        scan2: `Type <span class="ok">decode</span> followed by the word forwards (e.g., decode word).`,
+        unlocked: `<br><span class="ok">[ACCESS GRANTED // PIECE_NO.1 UNLOCKED]</span>`,
+        unlockedSub: `Progress saved in your browser.`,
+        errDecode: `<span class="err">[ERROR] Wrong word. Hint: read NOISIV from right to left.</span>`,
+        errUnknown: `<span class="err">Unknown command. Type help.</span>`,
+        back: "← Back to Piece 0",
+        home: "Home"
+      },
+      de: {
+        title: "[TERMINAL // TEIL_NR.1]",
+        placeholder: "Befehl eingeben...",
+        intro1: `Verbindung zum Subsystem <strong>KERNEL_440</strong>...`,
+        intro2: `Gib <span class="ok">help</span> ein und drücke Enter für alle Befehle.`,
+        saved: `<br><span class="ok">[SPEICHERSTAND ERKANNT] TEIL_NR.1 bereits entsperrt.</span>`,
+        frag: `Fragment Nr. 1: <em>„Wer zuhört, sieht, was andere ignorieren.“</em>`,
+        nextBtn: `→ Zu TEIL_NR.2`,
+        help: `Verfügbare Befehle: <span class="ok">scan</span>, <span class="ok">decode</span>, <span class="ok">clear</span>`,
+        scan1: `Scan läuft... Ein umgekehrtes Wort wurde im Speicher abgefangen:`,
+        scan2: `Gib <span class="ok">decode</span> gefolgt vom Wort vorwärts ein (z.B. decode wort).`,
+        unlocked: `<br><span class="ok">[ZUGRIFF GEWÄHRT // TEIL_NR.1 ENTSPERRT]</span>`,
+        unlockedSub: `Fortschritt in deinem Browser gespeichert.`,
+        errDecode: `<span class="err">[FEHLER] Falsches Wort. Hinweis: lies NOISIV von rechts nach links.</span>`,
+        errUnknown: `<span class="err">Unbekannter Befehl. Gib help ein.</span>`,
+        back: "← Zurück zu Teil 0",
+        home: "Startseite"
+      }
+    };
+
     const out = document.getElementById('console-output');
     const input = document.getElementById('cmd');
+    let currentLang = localStorage.getItem('site_lang') || 'fr';
 
-    if (localStorage.getItem('arg_piece1') === 'unlocked') {
-      ecrire('<br><span class="ok">[SAUVEGARDE DÉTECTÉE] PIÈCE_N°1 déjà déverrouillée.</span>');
-      ecrire('Fragment n° 1 : <em>« Celui qui écoute voit ce que les autres ignorent. »</em>');
-      ecrire('<br><a href="piece2.html" style="display:inline-block; background:#d4af37; color:#050505; padding:8px 16px; text-decoration:none; font-weight:bold;">→ Accéder à la PIÈCE_N°2</a>');
+    function ecrire(html) {
+      out.innerHTML += '<div>' + html + '</div>';
+      out.scrollTop = out.scrollHeight;
     }
+
+    function initConsole() {
+      const t = tr[currentLang];
+      out.innerHTML = '';
+      ecrire(t.intro1);
+      ecrire(t.intro2);
+      if (localStorage.getItem('arg_piece1') === 'unlocked') {
+        ecrire(t.saved);
+        ecrire(t.frag);
+        ecrire(`<a href="piece2.html" class="next-btn">${t.nextBtn}</a>`);
+      }
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('site_lang', lang);
+      document.documentElement.lang = lang;
+      const t = tr[lang];
+      document.getElementById('t-title').textContent = t.title;
+      document.getElementById('cmd').placeholder = t.placeholder;
+      document.getElementById('t-back').textContent = t.back;
+      document.getElementById('t-home').textContent = t.home;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+
+      initConsole();
+    }
+
+    setLang(currentLang);
 
     input.addEventListener('keydown', function(e) {
       if (e.key === 'Enter') {
@@ -112,29 +235,26 @@
       }
     });
 
-    function ecrire(html) {
-      out.innerHTML += '<div>' + html + '</div>';
-      out.scrollTop = out.scrollHeight;
-    }
-
     function traiter(cmd) {
+      const t = tr[currentLang];
       if (cmd === 'help') {
-        ecrire('Commandes disponibles : <span class="ok">scan</span>, <span class="ok">decode</span>, <span class="ok">clear</span>');
+        ecrire(t.help);
       } else if (cmd === 'scan') {
-        ecrire('Analyse en cours... Un mot inversé a été intercepté dans la mémoire :');
+        ecrire(t.scan1);
         ecrire('<span class="ok">[ NOISIV ]</span>');
-        ecrire('Tapez <span class="ok">decode</span> suivi du mot à l\'endroit (ex: decode mot).');
-      } else if (cmd === 'decode vision') {
+        ecrire(t.scan2);
+      } else if (cmd === 'decode vision' || cmd === 'decode sehen') {
         localStorage.setItem('arg_piece1', 'unlocked');
-        ecrire('<br><span class="ok">[ACCÈS AUTORISÉ // PIÈCE_N°1 DÉVERROUILLÉE]</span>');
-        ecrire('Progression sauvegardée dans votre navigateur.');
-        ecrire('Fragment n° 1 : <em>« Celui qui écoute voit ce que les autres ignorent. »</em>');
+        ecrire(t.unlocked);
+        ecrire(t.unlockedSub);
+        ecrire(t.frag);
+        ecrire(`<a href="piece2.html" class="next-btn">${t.nextBtn}</a>`);
       } else if (cmd.startsWith('decode')) {
-        ecrire('<span class="err">[ERREUR] Mot incorrect. Indice : lisez NOISIV de droite à gauche.</span>');
+        ecrire(t.errDecode);
       } else if (cmd === 'clear') {
         out.innerHTML = '';
       } else {
-        ecrire('<span class="err">Commande inconnue. Tapez help.</span>');
+        ecrire(t.errUnknown);
       }
     }
   </script>
