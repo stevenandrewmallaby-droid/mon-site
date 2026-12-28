@@ -15,23 +15,50 @@
       min-height: 100vh;
       margin: 0;
       padding: 20px;
-      text-align: center;
     }
     .terminal {
-      max-width: 600px;
+      position: relative;
+      max-width: 650px;
       width: 100%;
       border: 1px solid #d4af37;
-      padding: 30px;
+      padding: 35px 30px;
+      text-align: center;
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
     }
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      padding: 3px 7px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: #d4af37;
+      color: #050505;
+      font-weight: bold;
+    }
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       letter-spacing: 2px;
-      margin-bottom: 10px;
+      margin-top: 10px;
     }
     p {
-      color: #cfcfcf;
+      color: #e0e0e0;
       line-height: 1.6;
+    }
+    hr {
+      border: none;
+      border-top: 1px dashed #d4af37;
+      margin: 25px 0;
     }
     input {
       background: #000;
@@ -40,71 +67,167 @@
       font-family: 'Courier New', monospace;
       font-size: 1.1rem;
       padding: 10px;
-      width: 200px;
+      width: 150px;
       text-align: center;
-      margin: 15px 0;
+      letter-spacing: 4px;
       outline: none;
     }
-    button {
+    button.validate-btn {
       background: #d4af37;
       color: #050505;
       border: none;
       font-family: 'Courier New', monospace;
       font-weight: bold;
-      padding: 10px 20px;
+      padding: 11px 22px;
       cursor: pointer;
       letter-spacing: 1px;
+      margin-left: 10px;
     }
-    button:hover {
+    button.validate-btn:hover {
       background: #f0cf65;
     }
     #message {
-      margin-top: 15px;
+      margin-top: 12px;
       font-weight: bold;
+      min-height: 20px;
     }
     #recompense {
       display: none;
-      margin-top: 25px;
-      padding-top: 20px;
-      border-top: 1px dashed #d4af37;
+    }
+    .ok {
+      color: #d4af37;
+      font-size: 1.25rem;
+      font-weight: bold;
+      letter-spacing: 2px;
     }
     a {
       color: #d4af37;
-      display: inline-block;
-      margin-top: 20px;
       text-decoration: underline;
+    }
+    .next-btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #050505;
+      padding: 10px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-top: 15px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 25px;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
   <div class="terminal">
-    <h1>[CONNEXION ÉTABLIE]</h1>
-    <p>Archive corrompue détectée : <strong>PIÈCE_N°0</strong></p>
-    <p>Source : KERNEL_440</p>
+    <div class="lang-switch">
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+    </div>
+
+    <h1 id="t-title">[CONNEXION ÉTABLIE]</h1>
+    <p id="t-sub"></p>
+    <p>Source : <strong>KERNEL_440</strong></p>
+
+    <hr>
 
     <div id="verrou">
-      <p>Entrez la fréquence (en Hz) pour déverrouiller :</p>
-      <input type="text" id="code" placeholder="___" autocomplete="off">
-      <br>
-      <button onclick="verifier()">DÉVERROUILLER</button>
+      <p id="t-prompt"></p>
+      <input type="text" id="code" maxlength="3" placeholder="___" autocomplete="off">
+      <button class="validate-btn" id="t-btn" onclick="verifier()">ENTRER</button>
       <div id="message"></div>
     </div>
 
     <div id="recompense">
-      <h2>ACCÈS AUTORISÉ</h2>
-      <p>Progression sauvegardée dans votre navigateur.</p>
-      <p>Premier fragment récupéré : <em>« Le silence précède toujours la première note. »</em></p>
-      <p><strong>Prochaine piste :</strong> vérifiez le signal original ou revenez plus tard pour la suite...</p>
-      <a href="https://www.youtube.com/watch?v=t_7Eaxh6xvg" target="_blank">Revoir le signal (YouTube)</a>
-      <br><br>
-      <a href="piece1.html" style="display:inline-block; background:#d4af37; color:#050505; padding:10px 20px; text-decoration:none; font-weight:bold; letter-spacing:1px;">→ Accéder à la PIÈCE_N°1</a>
+      <p class="ok" id="t-ok"></p>
+      <p id="t-saved"></p>
+      <p id="t-frag"></p>
+      <p id="t-next-hint"></p>
+      <p><a href="https://www.youtube.com/watch?v=t_7Eaxh6xvg" target="_blank" id="t-yt"></a></p>
+      <a href="piece1.html" class="next-btn" id="t-next-btn"></a>
     </div>
 
     <br>
-    <a href="index.html">← Retour au site</a>
+    <a href="index.html" class="back-link" id="t-back">← Retour au site</a>
   </div>
 
   <script>
+    const tr = {
+      fr: {
+        title: "[CONNEXION ÉTABLIE]",
+        sub: `Archive corrompue détectée : <strong>PIÈCE_N°0</strong>`,
+        prompt: "Entrez la fréquence de référence (3 chiffres) :",
+        btn: "ENTRER",
+        err: "[ERREUR] Fréquence incorrecte.",
+        ok: "ACCÈS AUTORISÉ",
+        saved: "Progression sauvegardée dans votre navigateur.",
+        frag: `Premier fragment récupéré : <em>« Le silence précède toujours la première note. »</em>`,
+        nextHint: `<strong>Prochaine piste :</strong> vérifiez le signal original ou accédez à la suite ci-dessous...`,
+        yt: "Revoir le signal (YouTube)",
+        nextBtn: "→ Accéder à la PIÈCE_N°1",
+        back: "← Retour au site"
+      },
+      en: {
+        title: "[CONNECTION ESTABLISHED]",
+        sub: `Corrupted archive detected: <strong>PIECE_NO.0</strong>`,
+        prompt: "Enter the reference frequency (3 digits):",
+        btn: "ENTER",
+        err: "[ERROR] Wrong frequency.",
+        ok: "ACCESS GRANTED",
+        saved: "Progress saved in your browser.",
+        frag: `First fragment recovered: <em>"Silence always precedes the first note."</em>`,
+        nextHint: `<strong>Next clue:</strong> check the original signal or continue below...`,
+        yt: "Watch the signal again (YouTube)",
+        nextBtn: "→ Go to PIECE_NO.1",
+        back: "← Back to site"
+      },
+      de: {
+        title: "[VERBINDUNG HERGESTELLT]",
+        sub: `Beschädigtes Archiv erkannt: <strong>TEIL_NR.0</strong>`,
+        prompt: "Gib die Referenzfrequenz ein (3 Ziffern):",
+        btn: "EINGABE",
+        err: "[FEHLER] Falsche Frequenz.",
+        ok: "ZUGRIFF GEWÄHRT",
+        saved: "Fortschritt in deinem Browser gespeichert.",
+        frag: `Erstes Fragment gesichert: <em>„Die Stille geht der ersten Note immer voraus.“</em>`,
+        nextHint: `<strong>Nächste Spur:</strong> prüfe das Originalsignal oder mache unten weiter...`,
+        yt: "Signal erneut ansehen (YouTube)",
+        nextBtn: "→ Zu TEIL_NR.1",
+        back: "← Zurück zur Seite"
+      }
+    };
+
+    let currentLang = localStorage.getItem('site_lang') || 'fr';
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('site_lang', lang);
+      document.documentElement.lang = lang;
+      const t = tr[lang];
+      document.getElementById('t-title').textContent = t.title;
+      document.getElementById('t-sub').innerHTML = t.sub;
+      document.getElementById('t-prompt').textContent = t.prompt;
+      document.getElementById('t-btn').textContent = t.btn;
+      document.getElementById('t-ok').textContent = t.ok;
+      document.getElementById('t-saved').textContent = t.saved;
+      document.getElementById('t-frag').innerHTML = t.frag;
+      document.getElementById('t-next-hint').innerHTML = t.nextHint;
+      document.getElementById('t-yt').textContent = t.yt;
+      document.getElementById('t-next-btn').textContent = t.nextBtn;
+      document.getElementById('t-back').textContent = t.back;
+      document.getElementById('message').textContent = '';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+    }
+
+    setLang(currentLang);
+
     if (localStorage.getItem('arg_piece0') === 'unlocked') {
       afficherSuite();
     }
@@ -117,7 +240,7 @@
         afficherSuite();
       } else {
         msg.style.color = '#ff4d4d';
-        msg.textContent = '[ERREUR] Fréquence incorrecte.';
+        msg.textContent = tr[currentLang].err;
       }
     }
 
