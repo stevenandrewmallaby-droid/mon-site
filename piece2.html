@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERR_440 // PIÈCE_N°2</title>
+  <style>
+    body {
+      background-color: #050505;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .terminal {
+      max-width: 680px;
+      width: 100%;
+      border: 1px solid #d4af37;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+    h1 {
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+      margin-top: 0;
+      border-bottom: 1px dashed #d4af37;
+      padding-bottom: 10px;
+    }
+    .log-box {
+      background: rgba(212, 175, 55, 0.05);
+      border-left: 3px solid #d4af37;
+      padding: 15px;
+      color: #cfcfcf;
+      line-height: 1.65;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+    .cipher {
+      color: #d4af37;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+    .unlock-zone {
+      text-align: center;
+      margin-top: 25px;
+    }
+    input {
+      background: #000;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      font-size: 1.1rem;
+      padding: 10px;
+      width: 160px;
+      text-align: center;
+      letter-spacing: 4px;
+      outline: none;
+    }
+    button {
+      background: #d4af37;
+      color: #050505;
+      border: none;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      padding: 11px 22px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      margin-left: 10px;
+    }
+    button:hover {
+      background: #f0cf65;
+    }
+    #message {
+      margin-top: 12px;
+      font-weight: bold;
+      min-height: 20px;
+    }
+    #recompense {
+      display: none;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px dashed #d4af37;
+      color: #cfcfcf;
+      line-height: 1.6;
+    }
+    .ok { color: #d4af37; font-weight: bold; }
+    .links {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    a {
+      color: #d4af37;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    ================================================
+    [ARCHIVE INTERNE // NE PAS AFFICHER]
+    Si tu lis ceci, tu regardes enfin au bon endroit.
+    Le code de l'archive n'est pas écrit sur l'écran :
+    CODE = 729
+    ================================================
+  -->
+
+  <div class="terminal">
+    <h1>[ARCHIVE CORROMPUE // PIÈCE_N°2]</h1>
+
+    <div class="log-box">
+      <strong>JOURNAL_LOG_002 :</strong><br>
+      « Le signal 440 Hz n'était pas un test. Quelqu'un a essayé d'effacer cette archive avant qu'elle ne soit trouvée.<br>
+      Si vous êtes arrivé jusqu'ici, ne vous contentez pas de lire ce qui est visible à l'écran.<br><br>
+      Note laissée par l'opérateur (décalage César +3) : <span class="cipher">OHQWH</span><br>
+      <em>Cherchez sous la surface de cette page pour trouver les 3 chiffres.</em> »
+    </div>
+
+    <div class="unlock-zone" id="verrou">
+      <input type="text" id="code" maxlength="3" placeholder="___" autocomplete="off">
+      <button onclick="verifier()">VALIDER</button>
+      <div id="message"></div>
+    </div>
+
+    <div id="recompense">
+      <p class="ok">[ACCÈS AUTORISÉ // PIÈCE_N°2 DÉVERROUILLÉE]</p>
+      <p>Progression sauvegardée dans votre navigateur.</p>
+      <p>Fragment n° 2 : <em>« Tout ce que vous voyez a été caché par quelqu'un qui voulait que vous le trouviez. »</em></p>
+      <p><strong>Suite du dossier :</strong> en cours de décryptage...</p>
+    </div>
+
+    <div class="links">
+      <a href="piece1.html">← Retour à la Pièce 1</a>
+      <a href="index.html">Accueil</a>
+    </div>
+  </div>
+
+  <script>
+    if (localStorage.getItem('arg_piece2') === 'unlocked') {
+      afficherSuite();
+    }
+
+    function verifier() {
+      const val = document.getElementById('code').value.trim();
+      const msg = document.getElementById('message');
+      if (val === '729') {
+        localStorage.setItem('arg_piece2', 'unlocked');
+        afficherSuite();
+      } else {
+        msg.style.color = '#ff4d4d';
+        msg.textContent = '[ERREUR] Code incorrect. Regardez sous la surface (code source).';
+      }
+    }
+
+    function afficherSuite() {
+      document.getElementById('verrou').style.display = 'none';
+      document.getElementById('recompense').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
