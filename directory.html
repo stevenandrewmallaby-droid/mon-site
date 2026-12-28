@@ -15,6 +15,25 @@
       margin: 40px auto;
       padding: 0 20px;
     }
+    .lang-bar {
+      text-align: right;
+      margin-bottom: 16px;
+    }
+    .lang-bar button {
+      background: #11151c;
+      color: #c5cdd9;
+      border: 1px solid #3b4657;
+      padding: 4px 10px;
+      margin-left: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .lang-bar button.active {
+      background: #60a5fa;
+      color: #090b0f;
+      border-color: #60a5fa;
+    }
     h1 {
       font-size: 18px;
       font-weight: normal;
@@ -32,10 +51,7 @@
       padding: 8px 10px;
       border-bottom: 1px solid #1e242c;
     }
-    th {
-      color: #64748b;
-      font-weight: normal;
-    }
+    th { color: #64748b; font-weight: normal; }
     .locked { color: #ef4444; }
     .ok { color: #a3e635; }
     .box {
@@ -44,11 +60,7 @@
       padding: 16px;
       margin: 24px 0;
     }
-    .cipher {
-      color: #60a5fa;
-      letter-spacing: 2px;
-      margin: 10px 0;
-    }
+    .cipher { color: #60a5fa; letter-spacing: 2px; margin: 10px 0; }
     input[type="text"] {
       background: #090b0f;
       border: 1px solid #3b4657;
@@ -58,7 +70,7 @@
       padding: 8px 12px;
       width: 240px;
     }
-    button {
+    .submit-btn {
       background: #60a5fa;
       color: #090b0f;
       border: none;
@@ -74,58 +86,116 @@
 </head>
 <body>
 
+  <div class="lang-bar">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-en" onclick="setLang('en')">EN</button>
+    <button id="btn-de" onclick="setLang('de')">DE</button>
+  </div>
+
   <h1>INDEX OF /BACKUP_ARC_02/</h1>
-  <p>Répertoire récupéré après l'ouverture de la boîte noire. Un seul fichier est encore déchiffrable.</p>
+  <p id="intro">Répertoire récupéré après l'ouverture de la boîte noire. Un seul fichier est encore déchiffrable.</p>
 
   <table>
     <thead>
       <tr>
-        <th>FICHIER</th>
-        <th>DATE</th>
-        <th>STATUT</th>
+        <th id="th-file">FICHIER</th>
+        <th id="th-date">DATE</th>
+        <th id="th-status">STATUT</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td>world_backup_01.dat</td>
         <td>12/03</td>
-        <td class="locked">CORROMPU</td>
+        <td class="locked" id="st-1">CORROMPU</td>
       </tr>
       <tr>
         <td>player_list.txt</td>
         <td>14/03</td>
-        <td class="locked">VIDE</td>
+        <td class="locked" id="st-2">VIDE</td>
       </tr>
       <tr>
         <td>audio_room_666.wav</td>
         <td>19/03</td>
-        <td class="locked">SUPPRIMÉ</td>
+        <td class="locked" id="st-3">SUPPRIMÉ</td>
       </tr>
       <tr>
         <td>log_09.html</td>
         <td>04:40</td>
-        <td class="ok">VERROUILLÉ (CLÉ REQUISE)</td>
+        <td class="ok" id="st-4">VERROUILLÉ (CLÉ REQUISE)</td>
       </tr>
     </tbody>
   </table>
 
   <div class="box">
-    <p><strong>[INDICE — MIROIR D'ALPHABET (ATBASH)]</strong></p>
+    <p><strong id="hint-title">[INDICE — MIROIR D'ALPHABET (ATBASH)]</strong></p>
     <p>A = Z, B = Y, C = X...</p>
     <p class="cipher">NVNV</p>
-    <p><em>Entre le mot décodé pour déverrouiller le lien vers <code>log_09.html</code> :</em></p>
+    <p><em id="hint-desc">Entre le mot décodé pour déverrouiller le lien vers <code>log_09.html</code> :</em></p>
     <input type="text" id="pw" placeholder="MOT DÉCODÉ...">
-    <button onclick="check()">DÉVERROUILLER</button>
+    <button class="submit-btn" id="btn-submit" onclick="check()">DÉVERROUILLER</button>
     <p id="error">CLÉ INCORRECTE.</p>
 
     <div id="unlocked">
-      <p><strong>&gt; ACCÈS AUTORISÉ</strong></p>
-      <p>Lien récupéré : <a href="log_09.html">log_09.html</a></p>
+      <p><strong id="ok-title">&gt; ACCÈS AUTORISÉ</strong></p>
+      <p><span id="ok-link">Lien récupéré :</span> <a href="log_09.html">log_09.html</a></p>
     </div>
   </div>
 
-</body>
   <script>
+    const texts = {
+      fr: {
+        intro: "Répertoire récupéré après l'ouverture de la boîte noire. Un seul fichier est encore déchiffrable.",
+        thFile: "FICHIER", thDate: "DATE", thStatus: "STATUT",
+        st1: "CORROMPU", st2: "VIDE", st3: "SUPPRIMÉ", st4: "VERROUILLÉ (CLÉ REQUISE)",
+        hintTitle: "[INDICE — MIROIR D'ALPHABET (ATBASH)]",
+        hintDesc: "Entre le mot décodé pour déverrouiller le lien vers <code>log_09.html</code> :",
+        placeholder: "MOT DÉCODÉ...", btn: "DÉVERROUILLER",
+        error: "CLÉ INCORRECTE.", okTitle: "> ACCÈS AUTORISÉ", okLink: "Lien récupéré :"
+      },
+      en: {
+        intro: "Directory recovered after opening the black box. Only one file is still readable.",
+        thFile: "FILE", thDate: "DATE", thStatus: "STATUS",
+        st1: "CORRUPTED", st2: "EMPTY", st3: "DELETED", st4: "LOCKED (KEY REQUIRED)",
+        hintTitle: "[HINT — ALPHABET MIRROR (ATBASH)]",
+        hintDesc: "Enter the decoded word to unlock the link to <code>log_09.html</code>:",
+        placeholder: "DECODED WORD...", btn: "UNLOCK",
+        error: "INVALID KEY.", okTitle: "> ACCESS GRANTED", okLink: "Recovered link:"
+      },
+      de: {
+        intro: "Verzeichnis nach dem Öffnen der Blackbox wiederhergestellt. Nur eine Datei ist noch lesbar.",
+        thFile: "DATEI", thDate: "DATUM", thStatus: "STATUS",
+        st1: "BESCHÄDIGT", st2: "LEER", st3: "GELÖSCHT", st4: "GESPERRT (SCHLÜSSEL NÖTIG)",
+        hintTitle: "[HINWEIS — ALPHABET-SPIEGEL (ATBASH)]",
+        hintDesc: "Gib das entschlüsselte Wort ein, um den Link zu <code>log_09.html</code> freizuschalten:",
+        placeholder: "ENTSCHLÜSSELTES WORT...", btn: "ENTSPERREN",
+        error: "FALSCHER SCHLÜSSEL.", okTitle: "> ZUGRIFF GEWÄHRT", okLink: "Wiederhergestellter Link:"
+      }
+    };
+
+    function setLang(lang) {
+      const t = texts[lang];
+      document.getElementById('intro').textContent = t.intro;
+      document.getElementById('th-file').textContent = t.thFile;
+      document.getElementById('th-date').textContent = t.thDate;
+      document.getElementById('th-status').textContent = t.thStatus;
+      document.getElementById('st-1').textContent = t.st1;
+      document.getElementById('st-2').textContent = t.st2;
+      document.getElementById('st-3').textContent = t.st3;
+      document.getElementById('st-4').textContent = t.st4;
+      document.getElementById('hint-title').textContent = t.hintTitle;
+      document.getElementById('hint-desc').innerHTML = t.hintDesc;
+      document.getElementById('pw').placeholder = t.placeholder;
+      document.getElementById('btn-submit').textContent = t.btn;
+      document.getElementById('error').textContent = t.error;
+      document.getElementById('ok-title').textContent = t.okTitle;
+      document.getElementById('ok-link').textContent = t.okLink;
+
+      ['fr', 'en', 'de'].forEach(l => {
+        document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+      });
+    }
+
     function check() {
       const val = document.getElementById('pw').value.trim().toUpperCase();
       if (val === 'MEME') {
@@ -136,4 +206,5 @@
       }
     }
   </script>
+</body>
 </html>
