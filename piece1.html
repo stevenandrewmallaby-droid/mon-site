@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERR_440 // PIÈCE_N°1</title>
+  <style>
+    body {
+      background-color: #050505;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .terminal {
+      max-width: 650px;
+      width: 100%;
+      border: 1px solid #d4af37;
+      padding: 25px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+    h1 {
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      margin-top: 0;
+      border-bottom: 1px dashed #d4af37;
+      padding-bottom: 10px;
+    }
+    #console-output {
+      min-height: 180px;
+      max-height: 300px;
+      overflow-y: auto;
+      color: #cfcfcf;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+    }
+    .cmd-line {
+      display: flex;
+      align-items: center;
+      border-top: 1px solid #333;
+      padding-top: 10px;
+    }
+    .prompt {
+      color: #d4af37;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    input {
+      background: transparent;
+      border: none;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      width: 100%;
+      outline: none;
+    }
+    .ok { color: #d4af37; font-weight: bold; }
+    .err { color: #ff4d4d; }
+    .links {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    a {
+      color: #d4af37;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <h1>[TERMINAL // PIÈCE_N°1]</h1>
+    <div id="console-output">
+      <div>Connexion au sous-système <strong>KERNEL_440</strong>...</div>
+      <div>Tapez <span class="ok">help</span> et appuyez sur Entrée pour voir les commandes.</div>
+    </div>
+
+    <div class="cmd-line" id="input-area">
+      <span class="prompt">&gt;</span>
+      <input type="text" id="cmd" placeholder="Entrez une commande..." autofocus autocomplete="off">
+    </div>
+
+    <div class="links">
+      <a href="piece0.html">← Retour à la Pièce 0</a>
+      <a href="index.html">Accueil</a>
+    </div>
+  </div>
+
+  <script>
+    const out = document.getElementById('console-output');
+    const input = document.getElementById('cmd');
+
+    if (localStorage.getItem('arg_piece1') === 'unlocked') {
+      ecrire('<br><span class="ok">[SAUVEGARDE DÉTECTÉE] PIÈCE_N°1 déjà déverrouillée.</span>');
+      ecrire('Fragment n° 1 : <em>« Celui qui écoute voit ce que les autres ignorent. »</em>');
+    }
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        const val = input.value.trim().toLowerCase();
+        input.value = '';
+        if (!val) return;
+        ecrire('<br><span class="ok">&gt; ' + val + '</span>');
+        traiter(val);
+      }
+    });
+
+    function ecrire(html) {
+      out.innerHTML += '<div>' + html + '</div>';
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function traiter(cmd) {
+      if (cmd === 'help') {
+        ecrire('Commandes disponibles : <span class="ok">scan</span>, <span class="ok">decode</span>, <span class="ok">clear</span>');
+      } else if (cmd === 'scan') {
+        ecrire('Analyse en cours... Un mot inversé a été intercepté dans la mémoire :');
+        ecrire('<span class="ok">[ NOISIV ]</span>');
+        ecrire('Tapez <span class="ok">decode</span> suivi du mot à l\'endroit (ex: decode mot).');
+      } else if (cmd === 'decode vision') {
+        localStorage.setItem('arg_piece1', 'unlocked');
+        ecrire('<br><span class="ok">[ACCÈS AUTORISÉ // PIÈCE_N°1 DÉVERROUILLÉE]</span>');
+        ecrire('Progression sauvegardée dans votre navigateur.');
+        ecrire('Fragment n° 1 : <em>« Celui qui écoute voit ce que les autres ignorent. »</em>');
+      } else if (cmd.startsWith('decode')) {
+        ecrire('<span class="err">[ERREUR] Mot incorrect. Indice : lisez NOISIV de droite à gauche.</span>');
+      } else if (cmd === 'clear') {
+        out.innerHTML = '';
+      } else {
+        ecrire('<span class="err">Commande inconnue. Tapez help.</span>');
+      }
+    }
+  </script>
+</body>
+</html>
