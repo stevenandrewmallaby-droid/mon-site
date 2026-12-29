@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOG_09 // KERNEL_440</title>
+  <style>
+    body {
+      background-color: #08090c;
+      color: #c5cdd9;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .lang-bar { text-align: right; margin-bottom: 16px; }
+    .lang-bar button {
+      background: #11151c;
+      color: #c5cdd9;
+      border: 1px solid #3b4657;
+      padding: 4px 10px;
+      margin-left: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .lang-bar button.active {
+      background: #f59e0b;
+      color: #08090c;
+      border-color: #f59e0b;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+      border-bottom: 1px solid #2b323d;
+      padding-bottom: 8px;
+      color: #f59e0b;
+    }
+    .log-box {
+      background: #101318;
+      border: 1px solid #2b323d;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    .log-line {
+      border-bottom: 1px dashed #1e242c;
+      padding: 8px 0;
+    }
+    .log-line:last-child { border-bottom: none; }
+    .ts { color: #f59e0b; }
+    .id { color: #60a5fa; }
+    .box {
+      background: #11151c;
+      border: 1px solid #2b323d;
+      padding: 16px;
+      margin: 24px 0;
+    }
+    input[type="text"] {
+      background: #08090c;
+      border: 1px solid #3b4657;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 12px;
+      width: 240px;
+    }
+    .submit-btn {
+      background: #f59e0b;
+      color: #08090c;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    #error { color: #ef4444; margin-top: 10px; display: none; }
+    #unlocked { display: none; margin-top: 20px; border-top: 1px solid #2b323d; padding-top: 16px; }
+    a { color: #a3e635; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="lang-bar">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-en" onclick="setLang('en')">EN</button>
+    <button id="btn-de" onclick="setLang('de')">DE</button>
+  </div>
+
+  <h1>LOG_09 // RECONSTRUCTION</h1>
+  <p id="intro">Un seul de ces quatre rapports contient une contradiction physique. Trouve-le.</p>
+
+  <div class="log-box">
+    <div class="log-line"><span class="ts">[04:12]</span> <span class="id">UNIT_01</span> — <span id="l1">Spawn du monde normal. Je descends dans la mine en (X:10, Z:-4).</span></div>
+    <div class="log-line"><span class="ts">[04:18]</span> <span class="id">UNIT_02</span> — <span id="l2">J'allume le portail du Nether. Personne d'autre n'est avec moi.</span></div>
+    <div class="log-line"><span class="ts">[04:24]</span> <span class="id">UNIT_03</span> — <span id="l3">Je trouve de l'eau dans le Nether à côté du portail de UNIT_02.</span></div>
+    <div class="log-line"><span class="ts">[04:40]</span> <span class="id">UNIT_04</span> — <span id="l4">Fermeture d'urgence. Le serveur est vide.</span></div>
+  </div>
+
+  <div class="box">
+    <p id="q">Format : <code>UNIT_XX_HHMM</code></p>
+    <input type="text" id="pw" placeholder="UNIT_00_0000">
+    <button class="submit-btn" id="btn-submit" onclick="check()">VALIDER</button>
+    <p id="error">INCOHÉRENCE NON TROUVÉE.</p>
+
+    <div id="unlocked">
+      <p><strong id="ok-title">&gt; RAPPORT FALSIFIÉ CONFIRMÉ</strong></p>
+      <p id="ok-desc">L'eau ne peut pas exister naturellement dans le Nether. UNIT_03 a menti.</p>
+      <p><span id="ok-link">Nœud suivant :</span> <a href="node_12.html">node_12.html</a></p>
+    </div>
+  </div>
+
+  <script>
+    const texts = {
+      fr: {
+        intro: "Un seul de ces quatre rapports contient une contradiction physique. Trouve-le.",
+        l1: "Spawn du monde normal. Je descends dans la mine en (X:10, Z:-4).",
+        l2: "J'allume le portail du Nether. Personne d'autre n'est avec moi.",
+        l3: "Je trouve de l'eau dans le Nether à côté du portail de UNIT_02.",
+        l4: "Fermeture d'urgence. Le serveur est vide.",
+        q: "Format : <code>UNIT_XX_HHMM</code>",
+        btn: "VALIDER",
+        error: "INCOHÉRENCE NON TROUVÉE.",
+        okTitle: "> RAPPORT FALSIFIÉ CONFIRMÉ",
+        okDesc: "L'eau ne peut pas exister naturellement dans le Nether. UNIT_03 a menti.",
+        okLink: "Nœud suivant :"
+      },
+      en: {
+        intro: "Only one of these four reports contains a physical contradiction. Find it.",
+        l1: "Overworld spawn. Going down into the mine at (X:10, Z:-4).",
+        l2: "I light the Nether portal. No one else is with me.",
+        l3: "I find water in the Nether next to UNIT_02's portal.",
+        l4: "Emergency shutdown. The server is empty.",
+        q: "Format: <code>UNIT_XX_HHMM</code>",
+        btn: "SUBMIT",
+        error: "CONTRADICTION NOT FOUND.",
+        okTitle: "> FALSIFIED REPORT CONFIRMED",
+        okDesc: "Water cannot exist naturally in the Nether. UNIT_03 lied.",
+        okLink: "Next node:"
+      },
+      de: {
+        intro: "Nur einer dieser vier Berichte enthält einen physikalischen Widerspruch. Finde ihn.",
+        l1: "Overworld-Spawn. Ich gehe in die Mine bei (X:10, Z:-4).",
+        l2: "Ich zünde das Nether-Portal an. Niemand sonst ist bei mir.",
+        l3: "Ich finde Wasser im Nether neben dem Portal von UNIT_02.",
+        l4: "Notabschaltung. Der Server ist leer.",
+        q: "Format: <code>UNIT_XX_HHMM</code>",
+        btn: "BESTÄTIGEN",
+        error: "WIDERSPRUCH NICHT GEFUNDEN.",
+        okTitle: "> GEFÄLSCHTER BERICHT BESTÄTIGT",
+        okDesc: "Wasser kann im Nether nicht natürlich existieren. UNIT_03 hat gelogen.",
+        okLink: "Nächster Knoten:"
+      }
+    };
+
+    function setLang(lang) {
+      const t = texts[lang];
+      document.getElementById('intro').textContent = t.intro;
+      document.getElementById('l1').textContent = t.l1;
+      document.getElementById('l2').textContent = t.l2;
+      document.getElementById('l3').textContent = t.l3;
+      document.getElementById('l4').textContent = t.l4;
+      document.getElementById('q').innerHTML = t.q;
+      document.getElementById('btn-submit').textContent = t.btn;
+      document.getElementById('error').textContent = t.error;
+      document.getElementById('ok-title').textContent = t.okTitle;
+      document.getElementById('ok-desc').textContent = t.okDesc;
+      document.getElementById('ok-link').textContent = t.okLink;
+
+      ['fr', 'en', 'de'].forEach(l => {
+        document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+      });
+    }
+
+    function check() {
+      const val = document.getElementById('pw').value.trim().toUpperCase();
+      if (val === 'UNIT_03_0424') {
+        document.getElementById('unlocked').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
