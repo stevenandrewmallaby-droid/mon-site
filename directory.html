@@ -3,142 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INDEX // SERVEUR_440</title>
+  <title>ERR_440 // INDEX</title>
   <style>
     body {
-      background-color: #090b0f;
-      color: #c5cdd9;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 15px;
-      line-height: 1.6;
-      max-width: 780px;
-      margin: 40px auto;
-      padding: 0 20px;
+      background-color: #050505;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
     }
-    .lang-bar {
-      text-align: right;
-      margin-bottom: 16px;
+    .terminal {
+      position: relative;
+      max-width: 720px;
+      width: 100%;
+      border: 1px solid #d4af37;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
     }
-    .lang-bar button {
-      background: #11151c;
-      color: #c5cdd9;
-      border: 1px solid #3b4657;
-      padding: 4px 10px;
-      margin-left: 4px;
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      padding: 3px 7px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
       cursor: pointer;
-      font-family: inherit;
-      font-size: 13px;
     }
-    .lang-bar button.active {
-      background: #60a5fa;
-      color: #090b0f;
-      border-color: #60a5fa;
+    .lang-btn.active, .lang-btn:hover {
+      background: #d4af37;
+      color: #050505;
+      font-weight: bold;
     }
     h1 {
-      font-size: 18px;
-      font-weight: normal;
-      border-bottom: 1px solid #2b323d;
-      padding-bottom: 8px;
-      color: #60a5fa;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      margin-top: 0;
+      border-bottom: 1px dashed #d4af37;
+      padding-bottom: 10px;
+      padding-right: 110px;
+    }
+    p {
+      color: #cfcfcf;
+      line-height: 1.6;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
+      color: #cfcfcf;
+      font-size: 0.92rem;
     }
     th, td {
       text-align: left;
       padding: 8px 10px;
-      border-bottom: 1px solid #1e242c;
+      border-bottom: 1px solid #2a2415;
     }
-    th { color: #64748b; font-weight: normal; }
-    .locked { color: #ef4444; }
-    .ok { color: #a3e635; }
+    th {
+      color: #d4af37;
+      font-weight: bold;
+    }
+    .locked { color: #ff4d4d; }
+    .ok { color: #d4af37; font-weight: bold; }
     .box {
-      background: #11151c;
-      border: 1px solid #2b323d;
-      padding: 16px;
+      background: rgba(212, 175, 55, 0.05);
+      border-left: 3px solid #d4af37;
+      padding: 18px;
       margin: 24px 0;
+      text-align: center;
     }
-    .cipher { color: #60a5fa; letter-spacing: 2px; margin: 10px 0; }
+    .cipher {
+      color: #d4af37;
+      font-size: 1.3rem;
+      font-weight: bold;
+      letter-spacing: 4px;
+      margin: 0 0 16px 0;
+    }
     input[type="text"] {
-      background: #090b0f;
-      border: 1px solid #3b4657;
-      color: #fff;
-      font-family: inherit;
-      font-size: 15px;
-      padding: 8px 12px;
-      width: 240px;
+      background: #000;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      padding: 10px;
+      width: 220px;
+      text-align: center;
+      letter-spacing: 2px;
+      outline: none;
+      text-transform: uppercase;
     }
     .submit-btn {
-      background: #60a5fa;
-      color: #090b0f;
+      background: #d4af37;
+      color: #050505;
       border: none;
-      font-family: inherit;
-      font-size: 15px;
-      padding: 8px 16px;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 11px 20px;
       cursor: pointer;
+      margin-left: 8px;
     }
-    #error { color: #ef4444; margin-top: 10px; display: none; }
-    #unlocked { display: none; margin-top: 20px; border-top: 1px solid #2b323d; padding-top: 16px; }
-    a { color: #a3e635; text-decoration: underline; }
+    #error {
+      color: #ff4d4d;
+      margin-top: 12px;
+      font-weight: bold;
+      display: none;
+    }
+    #unlocked {
+      display: none;
+      margin-top: 20px;
+      border-top: 1px dashed #d4af37;
+      padding-top: 16px;
+    }
+    a {
+      color: #d4af37;
+      text-decoration: underline;
+    }
+    .next-btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #050505;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
+  <div class="terminal">
+    <div class="lang-switch">
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+    </div>
 
-  <div class="lang-bar">
-    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
-    <button id="btn-en" onclick="setLang('en')">EN</button>
-    <button id="btn-de" onclick="setLang('de')">DE</button>
-  </div>
+    <h1>INDEX OF /BACKUP_ARC_02/</h1>
+    <p id="intro">Répertoire récupéré après l'ouverture de la boîte noire. Un seul fichier est encore déchiffrable.</p>
 
-  <h1>INDEX OF /BACKUP_ARC_02/</h1>
-  <p id="intro">Répertoire récupéré après l'ouverture de la boîte noire. Un seul fichier est encore déchiffrable.</p>
+    <table>
+      <thead>
+        <tr>
+          <th id="th-file">FICHIER</th>
+          <th id="th-date">DATE</th>
+          <th id="th-status">STATUT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>world_backup_01.dat</td><td>12/03</td><td class="locked" id="st-1">CORROMPU</td></tr>
+        <tr><td>player_list.txt</td><td>14/03</td><td class="locked" id="st-2">VIDE</td></tr>
+        <tr><td>audio_room_666.wav</td><td>19/03</td><td class="locked" id="st-3">SUPPRIMÉ</td></tr>
+        <tr><td>log_09.html</td><td>04:40</td><td class="ok" id="st-4">VERROUILLÉ</td></tr>
+      </tbody>
+    </table>
 
-  <table>
-    <thead>
-      <tr>
-        <th id="th-file">FICHIER</th>
-        <th id="th-date">DATE</th>
-        <th id="th-status">STATUT</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>world_backup_01.dat</td>
-        <td>12/03</td>
-        <td class="locked" id="st-1">CORROMPU</td>
-      </tr>
-      <tr>
-        <td>player_list.txt</td>
-        <td>14/03</td>
-        <td class="locked" id="st-2">VIDE</td>
-      </tr>
-      <tr>
-        <td>audio_room_666.wav</td>
-        <td>19/03</td>
-        <td class="locked" id="st-3">SUPPRIMÉ</td>
-      </tr>
-      <tr>
-        <td>log_09.html</td>
-        <td>04:40</td>
-        <td class="ok" id="st-4">VERROUILLÉ (CLÉ REQUISE)</td>
-      </tr>
-    </tbody>
-  </table>
+    <div class="box">
+      <p class="cipher">NVNV</p>
+      <div id="verrou">
+        <input type="text" id="pw" placeholder="..." autocomplete="off">
+        <button class="submit-btn" id="btn-submit" onclick="check()">DÉVERROUILLER</button>
+        <p id="error">CLÉ INCORRECTE.</p>
+      </div>
 
-  <div class="box">
-    <p><strong id="hint-title">[INDICE — MIROIR D'ALPHABET (ATBASH)]</strong></p>
-    <p>A = Z, B = Y, C = X...</p>
-    <p class="cipher">NVNV</p>
-    <p><em id="hint-desc">Entre le mot décodé pour déverrouiller le lien vers <code>log_09.html</code> :</em></p>
-    <input type="text" id="pw" placeholder="MOT DÉCODÉ...">
-    <button class="submit-btn" id="btn-submit" onclick="check()">DÉVERROUILLER</button>
-    <p id="error">CLÉ INCORRECTE.</p>
-
-    <div id="unlocked">
-      <p><strong id="ok-title">&gt; ACCÈS AUTORISÉ</strong></p>
-      <p><span id="ok-link">Lien récupéré :</span> <a href="log_09.html">log_09.html</a></p>
+      <div id="unlocked">
+        <p class="ok" id="ok-title">&gt; ACCÈS AUTORISÉ</p>
+        <a href="log_09.html" class="next-btn" id="ok-link">→ log_09.html</a>
+      </div>
     </div>
   </div>
 
@@ -147,33 +187,29 @@
       fr: {
         intro: "Répertoire récupéré après l'ouverture de la boîte noire. Un seul fichier est encore déchiffrable.",
         thFile: "FICHIER", thDate: "DATE", thStatus: "STATUT",
-        st1: "CORROMPU", st2: "VIDE", st3: "SUPPRIMÉ", st4: "VERROUILLÉ (CLÉ REQUISE)",
-        hintTitle: "[INDICE — MIROIR D'ALPHABET (ATBASH)]",
-        hintDesc: "Entre le mot décodé pour déverrouiller le lien vers <code>log_09.html</code> :",
-        placeholder: "MOT DÉCODÉ...", btn: "DÉVERROUILLER",
-        error: "CLÉ INCORRECTE.", okTitle: "> ACCÈS AUTORISÉ", okLink: "Lien récupéré :"
+        st1: "CORROMPU", st2: "VIDE", st3: "SUPPRIMÉ", st4: "VERROUILLÉ",
+        btn: "DÉVERROUILLER", error: "[CLÉ INCORRECTE]", okTitle: "> ACCÈS AUTORISÉ", okLink: "→ log_09.html"
       },
       en: {
         intro: "Directory recovered after opening the black box. Only one file is still readable.",
         thFile: "FILE", thDate: "DATE", thStatus: "STATUS",
-        st1: "CORRUPTED", st2: "EMPTY", st3: "DELETED", st4: "LOCKED (KEY REQUIRED)",
-        hintTitle: "[HINT — ALPHABET MIRROR (ATBASH)]",
-        hintDesc: "Enter the decoded word to unlock the link to <code>log_09.html</code>:",
-        placeholder: "DECODED WORD...", btn: "UNLOCK",
-        error: "INVALID KEY.", okTitle: "> ACCESS GRANTED", okLink: "Recovered link:"
+        st1: "CORRUPTED", st2: "EMPTY", st3: "DELETED", st4: "LOCKED",
+        btn: "UNLOCK", error: "[INVALID KEY]", okTitle: "> ACCESS GRANTED", okLink: "→ log_09.html"
       },
       de: {
         intro: "Verzeichnis nach dem Öffnen der Blackbox wiederhergestellt. Nur eine Datei ist noch lesbar.",
         thFile: "DATEI", thDate: "DATUM", thStatus: "STATUS",
-        st1: "BESCHÄDIGT", st2: "LEER", st3: "GELÖSCHT", st4: "GESPERRT (SCHLÜSSEL NÖTIG)",
-        hintTitle: "[HINWEIS — ALPHABET-SPIEGEL (ATBASH)]",
-        hintDesc: "Gib das entschlüsselte Wort ein, um den Link zu <code>log_09.html</code> freizuschalten:",
-        placeholder: "ENTSCHLÜSSELTES WORT...", btn: "ENTSPERREN",
-        error: "FALSCHER SCHLÜSSEL.", okTitle: "> ZUGRIFF GEWÄHRT", okLink: "Wiederhergestellter Link:"
+        st1: "BESCHÄDIGT", st2: "LEER", st3: "GELÖSCHT", st4: "GESPERRT",
+        btn: "ENTSPERREN", error: "[FALSCHER SCHLÜSSEL]", okTitle: "> ZUGRIFF GEWÄHRT", okLink: "→ log_09.html"
       }
     };
 
+    let currentLang = localStorage.getItem('site_lang') || 'fr';
+
     function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('site_lang', lang);
+      document.documentElement.lang = lang;
       const t = texts[lang];
       document.getElementById('intro').textContent = t.intro;
       document.getElementById('th-file').textContent = t.thFile;
@@ -183,27 +219,35 @@
       document.getElementById('st-2').textContent = t.st2;
       document.getElementById('st-3').textContent = t.st3;
       document.getElementById('st-4').textContent = t.st4;
-      document.getElementById('hint-title').textContent = t.hintTitle;
-      document.getElementById('hint-desc').innerHTML = t.hintDesc;
-      document.getElementById('pw').placeholder = t.placeholder;
       document.getElementById('btn-submit').textContent = t.btn;
       document.getElementById('error').textContent = t.error;
       document.getElementById('ok-title').textContent = t.okTitle;
       document.getElementById('ok-link').textContent = t.okLink;
 
-      ['fr', 'en', 'de'].forEach(l => {
-        document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
       });
+    }
+
+    setLang(currentLang);
+
+    if (localStorage.getItem('arg_directory') === 'unlocked') {
+      afficherSuite();
     }
 
     function check() {
       const val = document.getElementById('pw').value.trim().toUpperCase();
       if (val === 'MEME') {
-        document.getElementById('unlocked').style.display = 'block';
-        document.getElementById('error').style.display = 'none';
+        localStorage.setItem('arg_directory', 'unlocked');
+        afficherSuite();
       } else {
         document.getElementById('error').style.display = 'block';
       }
+    }
+
+    function afficherSuite() {
+      document.getElementById('verrou').style.display = 'none';
+      document.getElementById('unlocked').style.display = 'block';
     }
   </script>
 </body>
