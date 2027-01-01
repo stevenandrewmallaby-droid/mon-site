@@ -3,114 +3,168 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIGNAL_03</title>
+  <title>ERR_440 // SIGNAL</title>
   <style>
     body {
-      background-color: #0d0d0d;
-      color: #d4d4d4;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 16px;
-      line-height: 1.6;
-      max-width: 720px;
-      margin: 40px auto;
-      padding: 0 20px;
+      background-color: #050505;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
     }
-
-    h1 {
-      font-size: 18px;
-      font-weight: normal;
-      border-bottom: 1px solid #444;
-      padding-bottom: 8px;
-      margin-bottom: 24px;
-      color: #ffffff;
+    .terminal {
+      position: relative;
+      max-width: 680px;
+      width: 100%;
+      border: 1px solid #d4af37;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
     }
-
-    .cipher {
-      background: #1a1a1a;
-      border: 1px dashed #555;
-      padding: 12px;
-      margin: 20px 0;
-      letter-spacing: 1px;
-      color: #a3e635;
-      word-break: break-all;
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      display: flex;
+      gap: 6px;
     }
-
-    input[type="text"] {
-      background: #111;
-      border: 1px solid #666;
-      color: #fff;
-      font-family: inherit;
-      font-size: 15px;
-      padding: 8px 12px;
-      width: 240px;
-    }
-
-    button {
-      background: #d4d4d4;
-      color: #0d0d0d;
-      border: none;
-      font-family: inherit;
-      font-size: 15px;
-      padding: 8px 16px;
+    .lang-btn {
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      padding: 3px 7px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
       cursor: pointer;
     }
-
-    #error {
-      color: #ff4d4d;
-      margin-top: 12px;
-      display: none;
+    .lang-btn.active, .lang-btn:hover {
+      background: #d4af37;
+      color: #050505;
+      font-weight: bold;
     }
-
-    #unlocked {
-      display: none;
-      margin-top: 30px;
-      border-top: 1px solid #444;
-      padding-top: 20px;
-    }a {
-      color: #a3e635;
+    h1 {
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+      margin-top: 0;
+      border-bottom: 1px dashed #d4af37;
+      padding-bottom: 10px;
+      padding-right: 110px;
+    }
+    .log-box {
+      background: rgba(212, 175, 55, 0.05);
+      border-left: 3px solid #d4af37;
+      padding: 15px;
+      color: #cfcfcf;
+      line-height: 1.65;
+      margin: 20px 0;
+    }
+    .raw {
+      color: #d4af37;
+      font-weight: bold;
+      letter-spacing: 2px;
+      word-break: break-all;
+      display: block;
+      margin-top: 10px;
+      font-size: 1.05rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+    li {
+      margin: 8px 0;
+    }
+    a {
+      color: #d4af37;
       text-decoration: underline;
+    }
+    .links {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      border-top: 1px solid #222;
+      padding-top: 15px;
     }
   </style>
 </head>
 <body>
+  <div class="terminal">
+    <div class="lang-switch">
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+    </div>
 
-  <h1>SIGNAL_03 // ACCÈS RESTREINT</h1>
-  <p>Tu as trouvé le lien caché. Mais à partir d'ici, il faudra décoder.</p>
+    <h1 id="t-title">[SIGNAL // INTERCEPTION]</h1>
 
-  <div class="cipher">
-    S0VSTkVMXzQ0MA==
-  </div>
+    <div class="log-box">
+      <span id="t-desc">Trame interceptée :</span>
+      <span class="raw">S0VSTkVMXzQ0MA==</span>
+    </div>
 
-  <div>
-    <input type="text" id="pw" placeholder="MOT DE PASSE...">
-    <button onclick="check()">ENTRER</button>
-  </div>
-
-  <p id="error">ACCÈS REFUSÉ.</p>
-
-  <div id="unlocked">
-    <p>Accès autorisé.</p>
-    <p>La clé du niveau suivant a été cassée en trois morceaux.</p>
-    <p>Assemble-les dans l'ordre (A + B + C), puis entre dans le coffre.</p>
+    <p id="t-sub">Fichiers associés :</p>
     <ul>
-      <li><a href="fragment_a.html">FRAGMENT_A</a></li>
-      <li><a href="fragment_b.html">FRAGMENT_B</a></li>
-      <li><a href="fragment_c.html">FRAGMENT_C</a></li>
+      <li>&gt; <a href="fragment_a.html">fragment_a.html</a></li>
+      <li>&gt; <a href="fragment_b.html">fragment_b.html</a></li>
+      <li>&gt; <a href="fragment_c.html">fragment_c.html</a></li>
+      <li>&gt; <a href="vault.html">vault.html</a></li>
     </ul>
-    <p>&gt; <a href="vault.html">ACCÉDER À VAULT.HTML</a></p>
+
+    <div class="links">
+      <a href="memo.html" id="t-back">← Retour</a>
+      <a href="index.html" id="t-home">Accueil</a>
+    </div>
   </div>
 
   <script>
-    function check() {
-      const val = document.getElementById('pw').value.trim().toUpperCase();
-      if (val === 'KERNEL_440') {
-        document.getElementById('unlocked').style.display = 'block';
-        document.getElementById('error').style.display = 'none';
-      } else {
-        document.getElementById('error').style.display = 'block';
+    const tr = {
+      fr: {
+        title: "[SIGNAL // INTERCEPTION]",
+        desc: "Trame interceptée :",
+        sub: "Fichiers associés :",
+        back: "← Retour",
+        home: "Accueil"
+      },
+      en: {
+        title: "[SIGNAL // INTERCEPTION]",
+        desc: "Intercepted frame:",
+        sub: "Linked files:",
+        back: "← Back",
+        home: "Home"
+      },
+      de: {
+        title: "[SIGNAL // ABFANG]",
+        desc: "Abgefangenes Signal:",
+        sub: "Verknüpfte Dateien:",
+        back: "← Zurück",
+        home: "Startseite"
       }
-    }
-  </script>
+    };
 
+    let currentLang = localStorage.getItem('site_lang') || 'fr';
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('site_lang', lang);
+      document.documentElement.lang = lang;
+      const t = tr[lang];
+      document.getElementById('t-title').textContent = t.title;
+      document.getElementById('t-desc').textContent = t.desc;
+      document.getElementById('t-sub').textContent = t.sub;
+      document.getElementById('t-back').textContent = t.back;
+      document.getElementById('t-home').textContent = t.home;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+    }
+
+    setLang(currentLang);
+  </script>
 </body>
 </html>
