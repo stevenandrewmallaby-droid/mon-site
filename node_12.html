@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERR_440 // NODE_12</title>
+  <style>
+    body {
+      background-color: #050505;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .terminal {
+      position: relative;
+      max-width: 680px;
+      width: 100%;
+      border: 1px solid #d4af37;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      padding: 3px 7px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: #d4af37;
+      color: #050505;
+      font-weight: bold;
+    }
+    h1 {
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+      margin-top: 0;
+      border-bottom: 1px dashed #d4af37;
+      padding-bottom: 10px;
+      padding-right: 110px;
+    }
+    .log-box {
+      background: rgba(212, 175, 55, 0.05);
+      border-left: 3px solid #d4af37;
+      padding: 15px;
+      color: #cfcfcf;
+      line-height: 1.7;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+    .raw {
+      color: #d4af37;
+      letter-spacing: 3px;
+      font-weight: bold;
+      margin: 12px 0;
+      display: block;
+    }
+    .unlock-zone {
+      text-align: center;
+      margin-top: 25px;
+    }
+    input {
+      background: #000;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      font-size: 1.05rem;
+      padding: 10px;
+      width: 240px;
+      text-align: center;
+      letter-spacing: 2px;
+      outline: none;
+      text-transform: uppercase;
+    }
+    button.validate-btn {
+      background: #d4af37;
+      color: #050505;
+      border: none;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      padding: 11px 22px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      margin-left: 10px;
+    }
+    #message {
+      margin-top: 12px;
+      font-weight: bold;
+      min-height: 20px;
+    }
+    #recompense {
+      display: none;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px dashed #d4af37;
+      color: #cfcfcf;
+    }
+    .ok { color: #d4af37; font-weight: bold; }
+    a { color: #d4af37; text-decoration: underline; }
+    .next-btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #050505;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .links {
+      margin-top: 25px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <div class="lang-switch">
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+    </div>
+
+    <h1>[NODE_12 // KERNEL_440]</h1>
+
+    <div class="log-box">
+      <p id="t-desc"></p>
+      <span class="raw">2 / 5 / 4 / 18 / 15 / 3 / 11</span>
+      <span class="raw">Z29vZA==</span>
+    </div>
+
+    <div class="unlock-zone" id="verrou">
+      <input type="text" id="code" placeholder="..." autocomplete="off">
+      <button class="validate-btn" id="t-btn" onclick="verifier()">ENTRER</button>
+      <div id="message"></div>
+    </div>
+
+    <div id="recompense">
+      <p class="ok" id="t-ok"></p>
+      <a href="deep_node.html" class="next-btn" id="t-next">→ DEEP_NODE</a>
+    </div>
+
+    <div class="links">
+      <a href="log_09.html" id="t-back">← log_09.html</a>
+    </div>
+  </div>
+
+  <script>
+    const tr = {
+      fr: {
+        desc: "UNIT_03 a laissé deux traces avant d'être effacée du serveur.",
+        btn: "ENTRER",
+        err: "[REFUSÉ]",
+        ok: "[NODE_12 // VALIDÉ]",
+        next: "→ Accéder à DEEP_NODE"
+      },
+      en: {
+        desc: "UNIT_03 left two traces before being wiped from the server.",
+        btn: "ENTER",
+        err: "[DENIED]",
+        ok: "[NODE_12 // VERIFIED]",
+        next: "→ Go to DEEP_NODE"
+      },
+      de: {
+        desc: "UNIT_03 hat zwei Spuren hinterlassen, bevor sie vom Server gelöscht wurde.",
+        btn: "EINGABE",
+        err: "[ABGELEHNT]",
+        ok: "[NODE_12 // BESTÄTIGT]",
+        next: "→ Zu DEEP_NODE"
+      }
+    };
+
+    let currentLang = localStorage.getItem('site_lang') || 'fr';
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('site_lang', lang);
+      document.documentElement.lang = lang;
+      const t = tr[lang];
+      document.getElementById('t-desc').textContent = t.desc;
+      document.getElementById('t-btn').textContent = t.btn;
+      document.getElementById('t-ok').textContent = t.ok;
+      document.getElementById('t-next').textContent = t.next;
+      document.getElementById('message').textContent = '';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+    }
+
+    setLang(currentLang);
+
+    if (localStorage.getItem('arg_node12') === 'unlocked') {
+      afficherSuite();
+    }
+
+    function verifier() {
+      const val = document.getElementById('code').value.trim().toUpperCase();
+      const msg = document.getElementById('message');
+      if (val === 'BEDROCK') {
+        localStorage.setItem('arg_node12', 'unlocked');
+        afficherSuite();
+      } else {
+        msg.style.color = '#ff4d4d';
+        msg.textContent = tr[currentLang].err;
+      }
+    }
+
+    function afficherSuite() {
+      document.getElementById('verrou').style.display = 'none';
+      document.getElementById('recompense').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
