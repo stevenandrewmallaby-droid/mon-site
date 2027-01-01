@@ -1,0 +1,118 @@
+body {
+      background-color: #050505;
+      color: #d4af37;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .terminal {
+      position: relative;
+      max-width: 650px;
+      width: 100%;
+      border: 1px solid #d4af37;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      padding: 3px 7px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: #d4af37;
+      color: #050505;
+      font-weight: bold;
+    }
+    h1 {
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+      margin-top: 0;
+      border-bottom: 1px dashed #d4af37;
+      padding-bottom: 10px;
+      padding-right: 110px;
+    }
+    .log-box {
+      background: rgba(212, 175, 55, 0.05);
+      border-left: 3px solid #d4af37;
+      padding: 18px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .raw {
+      color: #d4af37;
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 5px;
+    }
+    .links {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    a {
+      color: #d4af37;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <div class="lang-switch">
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+    </div>
+
+    <h1>[ARCHIVE_04]</h1>
+
+    <div class="log-box">
+      <span class="raw">ARGUER</span>
+    </div>
+
+    <div class="links">
+      <a href="vault.html" id="t-back">← Retour</a>
+      <a href="sector_666.html" id="t-next">sector_666.html →</a>
+    </div>
+  </div>
+
+  <script>
+    const tr = {
+      fr: { back: "← Retour", next: "sector_666.html →" },
+      en: { back: "← Back", next: "sector_666.html →" },
+      de: { back: "← Zurück", next: "sector_666.html →" }
+    };
+
+    let currentLang = localStorage.getItem('site_lang') || 'fr';
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('site_lang', lang);
+      document.documentElement.lang = lang;
+      document.getElementById('t-back').textContent = tr[lang].back;
+      document.getElementById('t-next').textContent = tr[lang].next;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+    }
+
+    setLang(currentLang);
+  </script>
+</body>
+</html>
